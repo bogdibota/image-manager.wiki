@@ -5,5 +5,5 @@ plugins {
     ....
     compile ":image-manager:<version>"
     ....
-    }
+}
 ```
