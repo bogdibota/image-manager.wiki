@@ -1,4 +1,4 @@
-Image manager uses a domain object named `imageManager.Image`, so to use it, just add it to you domain class like this:
+Image manager uses a domain object named `imageManager.Image`, so in order use it, just add it to you domain class like this:
 
 ```groovy
 import imageManager.Image
@@ -14,14 +14,14 @@ It's as simple as that.
 
 ***
 
-To create an Image, you can use `imageManager.ImageCreationService`, like this:
+To **create** an Image, you can use `imageManager.ImageCreationService`, like this:
 
 ```groovy
 ....
 def imageCreationService
 ....
-myClass.avatar = imageCreationService.createImage(commonsMultipartFile ).save()
-myClass.save()
+    myClass.avatar = imageCreationService.createImage(commonsMultipartFile ).save()
+    myClass.save()
 ....
 ```
 You may choose from one of this 3 methods, depending on your needs:
@@ -33,7 +33,7 @@ Image createImage(CommonsMultipartFile file)
 
 ***
 
-To display an Image, you can use `imageManager.rendering.ImageRenderingTagLib`, like this:
+To **display** an Image, you can use `imageManager.rendering.ImageRenderingTagLib`, like this:
 
 ```gsp
 <image:display imageId="$imageId" class="some-class"/>
@@ -46,7 +46,7 @@ To display an Image, you can use `imageManager.rendering.ImageRenderingTagLib`, 
 
 ***
 
-For more advanced user, we offer `imageManager.ImageRetrievalService` with ALL these methods you can use:
+For more **advanced users**, we offer `imageManager.ImageRetrievalService` with ALL these methods you can use:
 ```groovy
 String getFullSizeImagePath(Image image)
 BufferedImage getFullSizeImage(Image image)
