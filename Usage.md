@@ -12,6 +12,8 @@ class MyClass {
 
 It's as simple as that.
 
+***
+
 To create an Image, you can use `imageManager.ImageCreationService`, like this:
 
 ```groovy
@@ -29,6 +31,8 @@ Image createImage(byte[] data, String imageFormat)
 Image createImage(CommonsMultipartFile file)
 ```
 
+***
+
 To display an Image, you can use `imageManager.rendering.ImageRenderingTagLib`, like this:
 
 ```gsp
@@ -38,4 +42,27 @@ To display an Image, you can use `imageManager.rendering.ImageRenderingTagLib`, 
 <image:display imageId="$imageId" class="some-class" width="600" height="400"/>
 <image:display imageId="$imageId" class="some-class" width="600" height="400" backgroundColor="0xFF0000"/>
 <image:display imageId="$imageId" class="some-class" scale="0.75"/>
+```
+
+***
+
+For more advanced user, we offer `imageManager.ImageRetrievalService` with ALL these methods you can use:
+```groovy
+String getFullSizeImagePath(Image image)
+BufferedImage getFullSizeImage(Image image)
+
+String getScaledImagePath(Image image, int width, int height)
+BufferedImage getScaledImage(Image image, int width, int height)
+
+String getScaledImagePath(Image image, int width, int height, Color backgroundColor)
+BufferedImage getScaledImage(Image image, int width, int height, Color backgroundColor)
+
+String getScaledImagePath(Image image, float scale)
+BufferedImage getScaledImage(Image image, float scale)
+
+String getFixedWidthImagePath(Image image, int newWidth)
+BufferedImage getFixedWidthImage(Image image, int newWidth)
+
+String getFixedHeightImagePath(Image image, int newHeight)
+BufferedImage getFixedHeightImage(Image image, int newHeight)
 ```
