@@ -1,7 +1,3 @@
-The setup is very easy. Just add this line to "BuildConfig.groovy":
+The setup is very easy. Just add this line to "BuildConfig.groovy", closure "plugins":
 
-`plugins {`<br />
-`........`
 `compile ":image-manager:<version>"`
-`........`
-`}`
