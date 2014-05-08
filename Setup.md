@@ -1,9 +1,9 @@
 The setup is very easy. Just add this line to "BuildConfig.groovy":
 
 `
-plugins {
-    ........
-    compile ":image-manager:<version>"
-    ........
+plugins {<br />
+<t />........<br />
+<t />compile ":image-manager:<version>"<br />
+<t />........<br />
 }
 `
