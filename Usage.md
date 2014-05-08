@@ -18,7 +18,8 @@ To create an Image, you can use `imageManager.ImageCreationService`, like this:
 ....
 def imageCreationService
 ....
-myClass.avatar = imageCreationService.createImage(commonMultipartFile).save()
+myClass.avatar = imageCreationService.createImage(commonsMultipartFile ).save()
+myClass.save()
 ....
 ```
 You may choose from one of this 3 methods, depending on your needs:
@@ -26,4 +27,15 @@ You may choose from one of this 3 methods, depending on your needs:
 Image createImage(BufferedImage bufferedImage, String imageExtension)
 Image createImage(byte[] data, String imageFormat)
 Image createImage(CommonsMultipartFile file)
+```
+
+To display an Image, you can use `imageManager.rendering.ImageRenderingTagLib`, like this:
+
+```gsp
+<image:display imageId="$imageId" class="some-class"/>
+<image:display imageId="$imageId" class="some-class" width="600"/>
+<image:display imageId="$imageId" class="some-class" height="400"/>
+<image:display imageId="$imageId" class="some-class" width="600" height="400"/>
+<image:display imageId="$imageId" class="some-class" width="600" height="400" backgroundColor="0xFF0000"/>
+<image:display imageId="$imageId" class="some-class" scale="0.75"/>
 ```
