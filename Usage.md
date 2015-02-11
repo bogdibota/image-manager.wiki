@@ -1,7 +1,7 @@
-Image manager uses a domain object named `imageManager.Image`, so in order use it, just add it to you domain class like this:
+Image manager uses a domain object named `com.dvk.imageManager.Image`, so in order use it, just add it to you domain class like this:
 
 ```groovy
-import imageManager.Image
+import com.dvk.imageManager.Image
 
 class MyClass {
     ....
@@ -14,13 +14,13 @@ It's as simple as that.
 
 ***
 
-To **create** an Image, you can use `imageManager.ImageCreationService`, like this:
+To **create** an Image, you can use `com.dvk.imageManager.ImageCreationService`, like this:
 
 ```groovy
 ....
 def imageCreationService
 ....
-    myClass.avatar = imageCreationService.createImage(commonsMultipartFile ).save()
+    myClass.avatar = imageCreationService.createImage(commonsMultipartFile).save()
     myClass.save()
 ....
 ```
@@ -33,36 +33,46 @@ Image createImage(CommonsMultipartFile file)
 
 ***
 
-To **display** an Image, you can use `imageManager.rendering.ImageRenderingTagLib`, like this:
+To **display** an Image, you can use `com.dvk.imageManager.rendering.ImageRenderingTagLib`, like this:
 
 ```gsp
-<image:display imageId="$imageId" class="some-class"/>
-<image:display imageId="$imageId" class="some-class" width="600"/>
-<image:display imageId="$imageId" class="some-class" height="400"/>
-<image:display imageId="$imageId" class="some-class" width="600" height="400"/>
-<image:display imageId="$imageId" class="some-class" width="600" height="400" backgroundColor="0xFF0000"/>
-<image:display imageId="$imageId" class="some-class" scale="0.75"/>
+<dvkImage:display imageId="${imageId}" class="some-class"/>
+<dvkImage:display imageId="${imageId}" class="some-class" width="600"/>
+<dvkImage:display imageId="${imageId}" class="some-class" height="400"/>
+<dvkImage:display imageId="${imageId}" class="some-class" width="600" height="400"/>
+<dvkImage:display imageId="${imageId}" class="some-class" width="600" height="400" backgroundColor="0xFF0000"/>
+<dvkImage:display imageId="${imageId}" class="some-class" scale="0.75"/>
 ```
 
+OR
+
+```gsp
+<img src="${dvkImage.getImageTempFile(imageId: imageId)}"/>
+<img src="${dvkImage.getImageTempFile(imageId: imageId, width: 600}"/>
+<img src="${dvkImage.getImageTempFile(imageId: imageId, height: 400)}"/>
+<img src="${dvkImage.getImageTempFile(imageId: imageId, width: 600, height: 400)}"/>
+<img src="${dvkImage.getImageTempFile(imageId: imageId, width: 600, height: 400, backgroundColor: '0xFF0000')}"/>
+<img src="${dvkImage.getImageTempFile(imageId: imageId, scale: 0.75)}"/>
+```
 ***
 
-For more **advanced users**, we offer `imageManager.ImageRetrievalService` with ALL these methods you can use:
+For more **advanced users**, we offer `com.dvk.imageManager.ImageRetrievalService` with ALL these methods you can use:
 ```groovy
-String getFullSizeImagePath(Image image)
+String getFullSizeImageFileName(Image image)
 BufferedImage getFullSizeImage(Image image)
 
-String getScaledImagePath(Image image, int width, int height)
+String getScaledImageFileName(Image image, int width, int height)
 BufferedImage getScaledImage(Image image, int width, int height)
 
-String getScaledImagePath(Image image, int width, int height, Color backgroundColor)
+String getScaledImageFileName(Image image, int width, int height, Color backgroundColor)
 BufferedImage getScaledImage(Image image, int width, int height, Color backgroundColor)
 
 String getScaledImagePath(Image image, float scale)
 BufferedImage getScaledImage(Image image, float scale)
 
-String getFixedWidthImagePath(Image image, int newWidth)
+String getFixedWidthImageFileName(Image image, int newWidth)
 BufferedImage getFixedWidthImage(Image image, int newWidth)
 
-String getFixedHeightImagePath(Image image, int newHeight)
+String getFixedHeightImageFileName(Image image, int newHeight)
 BufferedImage getFixedHeightImage(Image image, int newHeight)
 ```
