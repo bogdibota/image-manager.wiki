@@ -46,7 +46,7 @@ To **display** an Image, you can use `com.dvk.imageManager.rendering.ImageRender
 
 OR
 
-```gsp
+```jsp
 <img src="${dvkImage.getImageTempFile(imageId: imageId)}"/>
 <img src="${dvkImage.getImageTempFile(imageId: imageId, width: 600}"/>
 <img src="${dvkImage.getImageTempFile(imageId: imageId, height: 400)}"/>
